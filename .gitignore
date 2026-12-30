@@ -1,0 +1,33 @@
+# Build artifacts, compiled kernels, binaries, and model packs
+build/
+noramm/build/
+packs/
+*.o
+*.obj
+*.s
+*.dll
+*.so
+*.dylib
+*.exe
+*.bin
+*.gguf
+*.npz
+*.npy
+*.pt
+*.pth
+
+# Python caches & packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments & OS files
+.venv/
+venv/
+.DS_Store
+Thumbs.db

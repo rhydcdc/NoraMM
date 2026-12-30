@@ -1,0 +1,244 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1170 620" width="1170" height="620" role="img" aria-label="NoraMM: Offline Non-Restoring Weight Compilation and Runtime Input Filtering Architecture">
+  <defs>
+    <style>
+      .font { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+      .zone-title { font-size: 12.5px; font-weight: 700; letter-spacing: 0.03em; }
+      .box-title { font-size: 13.5px; font-weight: 700; fill: #0F172A; }
+      .box-sub { font-size: 11.5px; font-weight: 500; fill: #475569; }
+      .filter-title { font-size: 12px; font-weight: 700; fill: #0F172A; }
+      .filter-sub { font-size: 11px; font-weight: 500; fill: #475569; }
+      .cpu-title { font-size: 15.5px; font-weight: 800; fill: #1E1B4B; }
+      .cpu-badge { font-size: 11.5px; font-weight: 600; fill: #312E81; }
+      .pill-text { font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; }
+      .out-title { font-size: 14px; font-weight: 800; fill: #0F172A; }
+      .out-sub { font-size: 11.5px; font-weight: 500; fill: #475569; }
+    </style>
+
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#4F46E5"/>
+    </marker>
+
+    <linearGradient id="grad-cpu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EEF2FF"/>
+      <stop offset="100%" stop-color="#E0E7FF"/>
+    </linearGradient>
+    <linearGradient id="grad-w" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+    <linearGradient id="grad-x" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ECFDF5"/>
+      <stop offset="100%" stop-color="#D1FAE5"/>
+    </linearGradient>
+    <filter id="soft-shadow" x="-5%" y="-5%" width="110%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Clean Background -->
+  <rect x="0" y="0" width="1170" height="620" rx="14" fill="#FFFFFF"/>
+
+  <!-- ====================================================================== -->
+  <!-- TOP ZONE: OFFLINE (Weights -> 6-way Classifier -> Logic Filters -> W)  -->
+  <!-- ====================================================================== -->
+  <rect x="14" y="14" width="864" height="352" rx="12" fill="#F8FAFC" stroke="#93C5FD" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="28" y="24" width="310" height="24" rx="12" fill="#DBEAFE"/>
+  <text x="183" y="40.5" text-anchor="middle" class="font zone-title" fill="#1D4ED8">OFFLINE · WEIGHT COMPILATION (ONCE PER MODEL)</text>
+
+  <!-- Col 1: Fixed Weight Matrix W -->
+  <g filter="url(#soft-shadow)">
+    <rect x="28" y="168" width="138" height="76" rx="10" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.8"/>
+    <text x="97" y="198" text-anchor="middle" class="font box-title">Fixed Weight</text>
+    <text x="97" y="216" text-anchor="middle" class="font box-title">Matrix W</text>
+    <text x="97" y="234" text-anchor="middle" class="font box-sub">Any 2D linear layer</text>
+  </g>
+
+  <!-- Arrow: W -> Classifier -->
+  <line x1="166" y1="206" x2="196" y2="206" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+
+  <!-- Col 2: Feature Classifier Rectangle -->
+  <g filter="url(#soft-shadow)">
+    <rect x="200" y="76" width="128" height="260" rx="10" fill="url(#grad-w)" stroke="#2563EB" stroke-width="2"/>
+    <text x="264" y="191" text-anchor="middle" class="font box-title" fill="#1E3A8A">Weight Feature</text>
+    <text x="264" y="210" text-anchor="middle" class="font box-title" fill="#1E3A8A">Classifier</text>
+    <text x="264" y="233" text-anchor="middle" class="font box-sub">Structure · Sensitivity</text>
+    <text x="264" y="249" text-anchor="middle" class="font box-sub">Role · Distribution</text>
+  </g>
+
+  <!-- 6 Branch Arrows: Classifier -> 6 Logic Filters -->
+  <g fill="none" stroke="#2563EB" stroke-width="1.7" marker-end="url(#arr-blue)">
+    <path d="M 328 112 C 356 112, 356 76, 384 76"/>
+    <path d="M 328 148 C 356 148, 356 124, 384 124"/>
+    <path d="M 328 184 C 356 184, 356 172, 384 172"/>
+    <path d="M 328 220 C 356 220, 356 220, 384 220"/>
+    <path d="M 328 256 C 356 256, 356 268, 384 268"/>
+    <path d="M 328 292 C 356 292, 356 316, 384 316"/>
+  </g>
+
+  <!-- Col 3: 6 Custom Non-Restoring Logic Filters -->
+  <g filter="url(#soft-shadow)">
+    <!-- 1 -->
+    <rect x="388" y="56" width="262" height="40" rx="8" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.5"/>
+    <text x="400" y="73" class="font filter-title">1. Small / Sensitive Matrices</text>
+    <text x="400" y="89" class="font filter-sub">High-precision INT8 non-restoring kernel</text>
+
+    <!-- 2 -->
+    <rect x="388" y="104" width="262" height="40" rx="8" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.5"/>
+    <text x="400" y="121" class="font filter-title">2. Outlier / Sink-Heavy Matrices</text>
+    <text x="400" y="137" class="font filter-sub">4-bit + exact BF16 outlier row protection</text>
+
+    <!-- 3 -->
+    <rect x="388" y="152" width="262" height="40" rx="8" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.5"/>
+    <text x="400" y="169" class="font filter-title">3. Static Dense &amp; Fused Pairs</text>
+    <text x="400" y="185" class="font filter-sub">4/3-bit mixed-precision &amp; fused SwiGLU</text>
+
+    <!-- 4 -->
+    <rect x="388" y="200" width="262" height="40" rx="8" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.5"/>
+    <text x="400" y="217" class="font filter-title">4. Dynamic-Skip Coupled Matrices</text>
+    <text x="400" y="233" class="font filter-sub">Column-major / 1-row inactive path skipping</text>
+
+    <!-- 5 -->
+    <rect x="388" y="248" width="262" height="40" rx="8" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.5"/>
+    <text x="400" y="265" class="font filter-title">5. Giant Vocabulary Output Heads</text>
+    <text x="400" y="281" class="font filter-sub">2-stage 1-bit prefilter + sparse BF16 scoring</text>
+
+    <!-- 6 -->
+    <rect x="388" y="296" width="262" height="40" rx="8" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.5"/>
+    <text x="400" y="313" class="font filter-title">6. Low-Rank · Sparse · Structured</text>
+    <text x="400" y="329" class="font filter-sub">Lossless algebraic contraction (SSM, Toeplitz)</text>
+  </g>
+
+  <!-- 6 Merge Arrows: Filters -> Compressed Non-Restoring Assembly Logic (W) -->
+  <g fill="none" stroke="#2563EB" stroke-width="1.7" marker-end="url(#arr-blue)">
+    <path d="M 650 76  C 678 76,  676 176, 698 176"/>
+    <path d="M 650 124 C 676 124, 676 188, 698 188"/>
+    <path d="M 650 172 C 674 172, 676 200, 698 200"/>
+    <path d="M 650 220 C 674 220, 676 212, 698 212"/>
+    <path d="M 650 268 C 676 268, 676 224, 698 224"/>
+    <path d="M 650 316 C 678 316, 676 236, 698 236"/>
+  </g>
+
+  <!-- Col 4: Output of Offline -->
+  <g filter="url(#soft-shadow)">
+    <rect x="702" y="156" width="160" height="100" rx="10" fill="url(#grad-w)" stroke="#1D4ED8" stroke-width="2"/>
+    <text x="782" y="185" text-anchor="middle" class="font box-title" fill="#1E3A8A">Non-Restoring</text>
+    <text x="782" y="204" text-anchor="middle" class="font box-title" fill="#1E3A8A">Assembly Logic (W)</text>
+    <line x1="720" y1="217" x2="844" y2="217" stroke="#93C5FD" stroke-width="1"/>
+    <text x="782" y="234" text-anchor="middle" class="font box-sub">No unpacked weight array</text>
+    <text x="782" y="249" text-anchor="middle" class="font box-sub">Per-matrix AVX2 kernels</text>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- BOTTOM ZONE: RUNTIME (Input x -> 3 Filters -> Aligned x + Path)        -->
+  <!-- ====================================================================== -->
+  <rect x="14" y="384" width="864" height="222" rx="12" fill="#F0FDF4" stroke="#6EE7B7" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="28" y="394" width="320" height="24" rx="12" fill="#D1FAE5"/>
+  <text x="188" y="410.5" text-anchor="middle" class="font zone-title" fill="#047857">RUNTIME · LIVE INPUT FILTERING (EVERY CALL)</text>
+
+  <!-- Col 1: Dynamic Input Vector x -->
+  <g filter="url(#soft-shadow)">
+    <rect x="28" y="472" width="138" height="76" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="1.8"/>
+    <text x="97" y="502" text-anchor="middle" class="font box-title">Dynamic Input</text>
+    <text x="97" y="520" text-anchor="middle" class="font box-title">Vector x / X</text>
+    <text x="97" y="538" text-anchor="middle" class="font box-sub">Unseen runtime batch</text>
+  </g>
+
+  <!-- Arrow: x -> Detector -->
+  <line x1="166" y1="510" x2="196" y2="510" stroke="#059669" stroke-width="2" marker-end="url(#arr-teal)"/>
+
+  <!-- Col 2: Runtime Feature Detector -->
+  <g filter="url(#soft-shadow)">
+    <rect x="200" y="440" width="128" height="140" rx="10" fill="url(#grad-x)" stroke="#059669" stroke-width="2"/>
+    <text x="264" y="494" text-anchor="middle" class="font box-title" fill="#065F46">Live Input</text>
+    <text x="264" y="513" text-anchor="middle" class="font box-title" fill="#065F46">Guard &amp; Filter</text>
+    <text x="264" y="536" text-anchor="middle" class="font box-sub">Distribution · Outliers</text>
+    <text x="264" y="552" text-anchor="middle" class="font box-sub">Sparsity detection</text>
+  </g>
+
+  <!-- 3 Branch Arrows: Detector -> 3 Runtime Filters -->
+  <g fill="none" stroke="#059669" stroke-width="1.7" marker-end="url(#arr-teal)">
+    <path d="M 328 478 C 356 478, 356 452, 384 452"/>
+    <path d="M 328 510 C 356 510, 356 510, 384 510"/>
+    <path d="M 328 542 C 356 542, 356 568, 384 568"/>
+  </g>
+
+  <!-- Col 3: 3 Runtime Filters -->
+  <g filter="url(#soft-shadow)">
+    <!-- R1 -->
+    <rect x="388" y="428" width="262" height="46" rx="8" fill="#FFFFFF" stroke="#34D399" stroke-width="1.5"/>
+    <text x="400" y="447" class="font filter-title">1. Mean-Shift Guard</text>
+    <text x="400" y="464" class="font filter-sub">Centers activations; auto-bypasses OOD inputs</text>
+
+    <!-- R2 -->
+    <rect x="388" y="486" width="262" height="46" rx="8" fill="#FFFFFF" stroke="#34D399" stroke-width="1.5"/>
+    <text x="400" y="505" class="font filter-title">2. Orthogonal Transform &amp; Outlier Guard</text>
+    <text x="400" y="522" class="font filter-sub">Global WHT + adaptive 1-limb / 2-limb split</text>
+
+    <!-- R3 -->
+    <rect x="388" y="544" width="262" height="46" rx="8" fill="#FFFFFF" stroke="#34D399" stroke-width="1.5"/>
+    <text x="400" y="563" class="font filter-title">3. Sparsity &amp; Importance Gate</text>
+    <text x="400" y="580" class="font filter-sub">Selects active rows/cols; disables on flat inputs</text>
+  </g>
+
+  <!-- 3 Merge Arrows: Filters -> Prepared Input + Dynamic Path (x) -->
+  <g fill="none" stroke="#059669" stroke-width="1.7" marker-end="url(#arr-teal)">
+    <path d="M 650 452 C 678 452, 676 492, 698 492"/>
+    <path d="M 650 510 C 674 510, 676 510, 698 510"/>
+    <path d="M 650 568 C 678 568, 676 528, 698 528"/>
+  </g>
+
+  <!-- Col 4: Output of Runtime -->
+  <g filter="url(#soft-shadow)">
+    <rect x="702" y="460" width="160" height="100" rx="10" fill="url(#grad-x)" stroke="#047857" stroke-width="2"/>
+    <text x="782" y="489" text-anchor="middle" class="font box-title" fill="#065F46">Aligned Input +</text>
+    <text x="782" y="508" text-anchor="middle" class="font box-title" fill="#065F46">Active Path (x)</text>
+    <line x1="720" y1="521" x2="844" y2="521" stroke="#6EE7B7" stroke-width="1"/>
+    <text x="782" y="538" text-anchor="middle" class="font box-sub">Compact quantized input</text>
+    <text x="782" y="553" text-anchor="middle" class="font box-sub">Active row/col/vocab IDs</text>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- RIGHT CONVERGENCE: W + x -> CPU Non-Restoring Multiplication -> y      -->
+  <!-- ====================================================================== -->
+  <path d="M 862 206 C 912 206, 906 260, 954 260" fill="none" stroke="#2563EB" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+  <path d="M 862 510 C 912 510, 906 354, 954 354" fill="none" stroke="#059669" stroke-width="2.4" marker-end="url(#arr-teal)"/>
+
+  <!-- CPU Non-Restoring Execution Block -->
+  <g filter="url(#soft-shadow)">
+    <rect x="960" y="168" width="196" height="278" rx="14" fill="url(#grad-cpu)" stroke="#4F46E5" stroke-width="2.4"/>
+    <rect x="994" y="182" width="128" height="24" rx="12" fill="#4F46E5"/>
+    <text x="1058" y="198.5" text-anchor="middle" class="font pill-text" fill="#FFFFFF">CPU EXECUTION</text>
+
+    <text x="1058" y="234" text-anchor="middle" class="font cpu-title">Non-Restoring Mul</text>
+
+    <!-- W x x merge badge -->
+    <rect x="980" y="250" width="156" height="36" rx="8" fill="#FFFFFF" stroke="#818CF8" stroke-width="1.5"/>
+    <text x="1058" y="273" text-anchor="middle" class="font box-title" fill="#312E81">W Logic  ×  x Signal</text>
+
+    <!-- 3 Core Invariant Pills -->
+    <rect x="976" y="302" width="164" height="32" rx="7" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.2"/>
+    <text x="1058" y="322.5" text-anchor="middle" class="font cpu-badge">0 B Unpack Buffer</text>
+
+    <rect x="976" y="344" width="164" height="32" rx="7" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.2"/>
+    <text x="1058" y="364.5" text-anchor="middle" class="font cpu-badge">≤ 32 KiB L1i Kernels</text>
+
+    <rect x="976" y="386" width="164" height="32" rx="7" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.2"/>
+    <text x="1058" y="406.5" text-anchor="middle" class="font cpu-badge">Zero Inactive DRAM Reads</text>
+  </g>
+
+  <!-- Downward Arrow: CPU -> Output y -->
+  <line x1="1058" y1="446" x2="1058" y2="484" stroke="#4F46E5" stroke-width="2.4" marker-end="url(#arr-indigo)"/>
+
+  <!-- Output Vector y -->
+  <g filter="url(#soft-shadow)">
+    <rect x="968" y="490" width="180" height="74" rx="12" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+    <text x="1058" y="520" text-anchor="middle" class="font out-title">Output y ≈ W · x</text>
+    <text x="1058" y="543" text-anchor="middle" class="font out-sub">Lower memory · Faster CPU</text>
+  </g>
+</svg>

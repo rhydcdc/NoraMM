@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "noramm"
+version = "1.0.0"
+description = "Standalone CPU Non-Restoring Assembly Matrix-Multiplication Compiler (x86-64 AVX2 + FMA3)"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+]
+keywords = ["compiler", "assembly", "avx2", "matmul", "gemm", "gemv", "cpu", "llm", "inference", "quantization"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: C",
+    "Programming Language :: Assembly",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.optional-dependencies]
+torch = ["torch>=2.1"]
+llm = ["torch>=2.1", "transformers>=4.40"]
+
+[project.scripts]
+noramm-matrix = "noramm.cli.compile_matrix:main"
+noramm-torch = "noramm.cli.compile_torch:main"
+noramm-llm = "noramm.cli.compile_hf_llm:main"
+
+[project.urls]
+Homepage = "https://github.com/rhydcdc/NoraMM"
+Repository = "https://github.com/rhydcdc/NoraMM"
+
+[tool.setuptools.packages.find]
+include = ["noramm*"]
+
+[tool.setuptools.package-data]
+noramm = ["runtime/*.c", "runtime/*.h"]
